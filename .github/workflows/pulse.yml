@@ -1,34 +1,34 @@
-name: Run Pulse Bot Daily
+name: Daily Pulse Report
 
 on:
   schedule:
     # 8:00 AM IST is 2:30 AM UTC
     - cron: '30 2 * * *'
-  workflow_dispatch: # Allows you to trigger it manually from GitHub if needed
+  workflow_dispatch:
 
 jobs:
   run-pulse:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Repository Code
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Set up Python 3.11
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11'
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-    - name: Install Dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install requests
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
 
-    - name: Run Pulse Script
-      run: python pulse.py
+      - name: Run pulse script
+        run: python pulse.py
 
-    - name: Upload Downloadable Summary Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: daily-pulse-summary
-        path: pulse_summary_*.md
+      - name: Upload daily summary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-pulse-summary
+          path: pulse_summary_*.md
